@@ -33,22 +33,22 @@ def get_params():
     parser.add_argument("--user_storage", type=float, default=100.0, help="User storage capacity (kB)")
     parser.add_argument("--user_bandwidth", type=float, default=20e6, help="User uplink bandwidth (Hz)")
     parser.add_argument("--user_trans_power", type=float, default=1.0, help="User transmit power (W)")
-    parser.add_argument("--task_generate_num", type=int, default=15, help="Tasks generated per time-slot")
+    parser.add_argument("--task_generate_num", type=int, default=8, help="Tasks generated per time-slot")
 
     # -------- leo parameters --------
     parser.add_argument("--leo_storage", type=float, default=5000.0, help="leo storage capacity (kB)")
     parser.add_argument("--leo_bandwidth", type=float, default=1e9, help="leo total bandwidth (Hz)")
     parser.add_argument("--leo_trans_power", type=float, default=1.0, help="leo transmit power (W)")
-    parser.add_argument("--leo_compute", type=float, default=1e9, help="leo compute resource (Hz)")
+    parser.add_argument("--leo_compute", type=float, default=20e9, help="leo compute resource (Hz)")
     parser.add_argument("--power_mse_coef", type=float, default=1.0, help="Coefficient for power MSE loss")
     parser.add_argument("--bw_mse_coef", type=float, default=1.0, help="Coefficient for bandwidth MSE loss")
     parser.add_argument("--compute_mse_coef", type=float, default=1.0, help="Coefficient for compute MSE loss")
     
     #-------- Task parameters --------
-    parser.add_argument("--task_input_data_size", type=float, default=500.0, help="Minimum task input data size (kB)")
-    parser.add_argument("--task_output_data_size", type=float, default=50.0, help="Maximum task input data size (kB)")
-    parser.add_argument("--request_compute_cycle", type=float, default=1000.0, help="Computation cycles required per bit")
-    parser.add_argument("--delay_constrain", type=float, default=0.08, help="Task delay constraint (s)")
+    parser.add_argument("--task_input_data_size", type=float, default=100.0, help="Minimum task input data size (kB)")
+    parser.add_argument("--task_output_data_size", type=float, default=20.0, help="Maximum task input data size (kB)")
+    parser.add_argument("--request_compute_cycle", type=float, default=800.0, help="Computation cycles required per bit")
+    parser.add_argument("--delay_constrain", type=float, default=1.5, help="Task delay constraint (s)")
 
     # -------- Observation / action dimensions --------
     parser.add_argument("--user_obs_dim", type=int, default=18, help="User observation dimension")

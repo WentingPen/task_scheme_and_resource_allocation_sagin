@@ -73,17 +73,15 @@ class LeoEnv:
             print(f"[{self.agent_id}] Compute allocation: {compute_allocation}")
         finished_tasks = []
         for idx, user_agent in enumerate(self.available_users):
-            if user_agent not in self.connected_users:
-                continue  # 跳过未连接的用户
-
+            
             allocated_bw = bw_allocation[idx]   #分配给用户的带宽
             allocated_compute = compute_allocation[idx] #分配给用户的计算资源
-
-            user_agent.env.process_transmission(    #处理传输
-                allocate_bandwidth=allocated_bw, 
-                current_step=step)
+            if user_agent in self.connected_users:
+                user_agent.env.process_transmission(    #处理传输
+                    allocate_bandwidth=allocated_bw, 
+                    current_step=step)
             # 处理计算任务
-            if user_agent.agent_id in self.task_to_process:
+            if user_agent.agent_id in self.task_to_process or user_agent in self.connected_users:
                 self._process_tasks(self.task_to_process[user_agent.agent_id], 
                                 allocated_compute, 
                                 current_step=step)
@@ -98,14 +96,15 @@ class LeoEnv:
         while user_task_queue and allo_compute > 1e-3:
             task = user_task_queue[0]
             start_calc_time = max(current_point, task.arrive_calc_queue_time)
-            required_compute = task.request_compute * task.input_data_size  # 任务所需总计算量
+            required_compute = task.request_compute * task.input_data_size * 1024 * 8  # 任务所需总计算量cycles
             compute_time = required_compute / (allo_compute * self.compute)  # 计算所需时间
+            print(f"计算需用时: {compute_time:.2f}s, 分配计算资源: {allo_compute:.4f}, 任务ID: {task.task_id}")
             finish_calc_time = start_calc_time + compute_time
             if finish_calc_time > slot_end_time:
                 available_time = slot_end_time - start_calc_time
                 if available_time > 0:
                     partial_compute = available_time * allo_compute * self.compute
-                    task.input_data_size -= partial_compute / task.request_compute
+                    task.input_data_size -= (partial_compute / task.request_compute) / (1024 * 8)
                 break  # 当前时隙计算时间不足，跳出循环
             task.start_calc_time = start_calc_time
             task.compute_time = compute_time
