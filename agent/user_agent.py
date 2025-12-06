@@ -18,6 +18,8 @@ class Task:
         self.is_processed = False  #是否已处理
         self.is_transmitted = False  #是否已传输
 
+        self.processed_by = None  # 处理该任务的节点ID
+
         self.arrive_trans_queue_time = task_generation_time # 到达传输队列时间
         self.start_trans_time = 0 # 开始传输时间
         self.finish_trans_time = 0 # 完成传输时间
@@ -33,6 +35,7 @@ class Task:
         self.wait_time_to_trans = 0  #传输前等待时间
         self.trans_time = 0  #传输时间
         self.handover_delay = 0  #切换延迟时间
+        self.offload_time = 0  #卸载时间
         self.wait_time_to_process = 0  #等待处理时间
         self.compute_time = 0  #处理时间
         self.wait_time_to_delivery = 0  #回传前等待时间

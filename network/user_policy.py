@@ -10,7 +10,7 @@ class UserActorNetwork(nn.Module):
 
         self.fc1 = nn.Linear(self.params.user_obs_dim, self.params.user_hid_dim[0])
         self.fc2 = nn.Linear(self.params.user_hid_dim[0], self.params.user_hid_dim[1])
-        self.action_head = nn.Linear(self.params.user_hid_dim[1], self.params.leo_num)  
+        self.action_head = nn.Linear(self.params.user_hid_dim[1], self.params.leo_num + self.params.haps_num)  
 
     def forward(self, x):
         """

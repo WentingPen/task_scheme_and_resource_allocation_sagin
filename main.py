@@ -12,4 +12,4 @@ if __name__ == "__main__":
         print("训练完成！")
     except Exception as e:
         print(f"训练出错: {e}")
-        traceback.print_exc()
+        traceback.print_exc()  
